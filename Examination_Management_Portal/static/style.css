@@ -1,0 +1,25 @@
+body { background: #f6f8fb; color: #263449; min-height: 100vh; }
+.topbar { background: #243b63; }
+.navbar-brand { letter-spacing: .2px; }
+.nav-link { color: rgba(255,255,255,.82) !important; }
+.nav-link:hover { color: #fff !important; }
+.hero { background: #eaf0fb; border: 1px solid #dce5f4; }
+.hero h1 { color: #20385f; max-width: 760px; }
+.hero .lead { color: #596a83; max-width: 720px; }
+.small-label { color: #5475a7; font-size: .72rem; font-weight: 700; letter-spacing: 1.4px; }
+.card, .stat-card, .form-card, .scorecard { border: 1px solid #e4e9f1; border-radius: 14px; box-shadow: 0 4px 16px rgba(31,52,84,.04); background: #fff; }
+.card { overflow: hidden; }
+.card-body { padding: 1.25rem; }
+.stat-card { padding: 1.15rem; height: 100%; }
+.stat-number { font-size: 1.8rem; font-weight: 700; color: #284875; overflow-wrap: anywhere; }
+.form-card { max-width: 520px; padding: 2rem; }
+.scorecard { max-width: 760px; padding: 2.2rem; }
+.form-control, .form-select { border-color: #dce3ed; padding: .65rem .8rem; }
+.form-control:focus, .form-select:focus { border-color: #7897c4; box-shadow: 0 0 0 .2rem rgba(70,112,174,.12); }
+.btn-primary { background: #315b91; border-color: #315b91; }
+.btn-primary:hover { background: #254a7b; border-color: #254a7b; }
+.table { vertical-align: middle; }
+.table th { color: #60718a; font-size: .82rem; font-weight: 600; white-space: nowrap; }
+.footer { color: #8390a2; border-top: 1px solid #e5eaf1; font-size: .85rem; }
+.empty-state { padding: 2rem; text-align: center; border: 1px dashed #ccd6e5; border-radius: 12px; color: #74839a; background: #fff; }
+@media print { .topbar, .footer, button { display: none !important; } body { background: white; } .scorecard { box-shadow: none; border: 0; } }

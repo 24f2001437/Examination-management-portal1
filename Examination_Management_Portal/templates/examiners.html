@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block title %}Examiners{% endblock %}{% block content %}
+<h2>Examiner requests</h2><p class="text-muted">Approve examiner accounts before they can use the portal.</p>
+<div class="card mb-4"><div class="card-body"><h5>Pending approval</h5><table class="table"><tr><th>Name</th><th>Email</th><th></th></tr>{% for u in pending %}<tr><td>{{ u.name }}</td><td>{{ u.email }}</td><td class="d-flex gap-2"><form method="post" action="{{ url_for('examiner_action',user_id=u.id,action='approve') }}"><button class="btn btn-sm btn-success">Approve</button></form><form method="post" action="{{ url_for('examiner_action',user_id=u.id,action='reject') }}"><button class="btn btn-sm btn-outline-danger">Reject</button></form></td></tr>{% else %}<tr><td colspan="3" class="text-muted">No pending requests.</td></tr>{% endfor %}</table></div></div>
+<div class="card"><div class="card-body"><h5>Approved examiners</h5>{% for u in approved %}<div class="border-bottom py-2">{{ u.name }} <span class="text-muted">· {{ u.email }}</span></div>{% else %}<p class="text-muted">No approved examiners.</p>{% endfor %}</div></div>
+{% endblock %}

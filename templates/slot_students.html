@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}Booked students{% endblock %}{% block content %}
+<h2>{{ slot.examination.title }}</h2><p class="text-muted">{{ slot.slot_date }} · {{ slot.start_time }} to {{ slot.end_time }}</p>
+<div class="card"><div class="card-body table-responsive"><table class="table"><tr><th>Student</th><th>Email</th><th>Status</th><th>Evaluation</th></tr>{% for b in bookings %}<tr><td>{{ b.student.name }}</td><td>{{ b.student.email }}</td><td>{{ b.status }}</td><td>{% if b.status == 'Booked' %}<a class="btn btn-sm btn-primary" href="{{ url_for('evaluate',booking_id=b.id) }}">{{ 'Edit evaluation' if b.evaluation else 'Evaluate' }}</a>{% if b.evaluation and b.evaluation.published %}<span class="badge text-bg-success">Published</span>{% endif %}{% else %}-{% endif %}</td></tr>{% else %}<tr><td colspan="4">No students booked in this slot.</td></tr>{% endfor %}</table></div></div>
+{% endblock %}

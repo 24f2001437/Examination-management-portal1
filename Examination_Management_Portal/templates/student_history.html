@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block title %}Booking history{% endblock %}{% block content %}
+<h2>My booking history</h2><div class="card"><div class="card-body table-responsive"><table class="table"><tr><th>Exam</th><th>Course</th><th>Date</th><th>Time</th><th>Examiner</th><th>Status</th></tr>{% for b in bookings %}<tr><td>{{ b.slot.examination.title }}</td><td>{{ b.slot.examination.course.code }}</td><td>{{ b.slot.slot_date }}</td><td>{{ b.slot.start_time }}</td><td>{{ b.slot.examiner.name }}</td><td>{{ b.status }}</td></tr>{% else %}<tr><td colspan="6">No booking history.</td></tr>{% endfor %}</table></div></div>
+{% endblock %}

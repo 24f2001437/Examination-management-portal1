@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block title %}All slots{% endblock %}{% block content %}
+<h2>All examination slots</h2><div class="card"><div class="card-body table-responsive"><table class="table"><tr><th>Exam</th><th>Examiner</th><th>Date</th><th>Time</th><th>Bookings</th><th>Status</th></tr>{% for s in slots %}<tr><td>{{ s.examination.title }}</td><td>{{ s.examiner.name }}</td><td>{{ s.slot_date }}</td><td>{{ s.start_time }} - {{ s.end_time }}</td><td>{{ slot_booking_count(s) }}/{{ s.capacity }}</td><td>{{ 'Open' if s.is_open else 'Closed' }}</td></tr>{% else %}<tr><td colspan="6">No slots available.</td></tr>{% endfor %}</table></div></div>
+{% endblock %}
